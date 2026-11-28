@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      /* #FCF9EA
+#BADFDB
+#FFA4A4
+#FFBDBD */
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background-color: linear-gradient(135deg, #e8b4c0, #f3c6cf, #fbe4d8);
+        font-family: 'Poppins', sans-serif;
+      }
+       div {
+      text-align: center;
+      padding: 60px 70px;
+      background: #fff7f2;
+      border-radius: 30px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 15px 40px rgba(120, 60, 80, 0.2);
+      }
+      button {
+  border: none;
+  background-color: #bd8585;
+  border-radius: 10px;
+  width: 85px;
+  height: 40px;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #956666;
+  transform: translateY(-3px);
+}
+      h1 {
+        text-align: center;
+        /*font-family: Georgia, serif;*/
+        font-size: 75px;
+        color: #754b58;
+        margin-bottom: 30px;   
+      }
+      
+      p{
+        color: #9b7373;
+        font-size: 14px;
+        margin-top: -20px;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1 id="t">Time</h1>
+      <p> make every second count ♡ </p>
+      <button id="start">start</button>
+      <button id="stop">stop</button>
+      <button id="reset">reset</button>
+    </div>
+  </body>
+  <script>
+    const t1 = document.getElementById("t");
+    const start = document.getElementById("start");
+    const stop = document.getElementById("stop");
+    const reset = document.getElementById("reset");
+
+    let h = 0;
+    let m = 0;
+    let s = 0;
+    let l = null;
+    start.addEventListener("click", () => {
+      if (l !== null) {
+        return;
+      }
+
+      l = setInterval(() => {
+        console.log(h, ":", m, ":", s);
+        t1.textContent = `${h}:${m}:${s}`;
+
+        s++;
+        if (s === 60) {
+          m++;
+          s = 0;
+        }
+        if (m === 60) {
+          h++;
+          s = 0;
+          m = 0;
+        }
+      }, 1000);
+    });
+    stop.addEventListener("click", () => {
+      clearInterval(l);
+      l = null;
+    });
+    reset.addEventListener("click", () => {
+      clearInterval(l);
+      l = null;
+
+      h = 0;
+      m = 0;
+      s = 0;
+      t1.textContent = `${h}:${m}:${s}`;
+    });
+  </script>
+</html>
